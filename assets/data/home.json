@@ -1,0 +1,45 @@
+{
+  "title": "Hello, Welcome!",
+  "tagline": "In this site you can find all my Art, Music, Videos, Commission Information and more!",
+  "banner": "assets/banner.jpg",
+  "banner_alt": "Banner artwork",
+  "buttons": [
+    {
+      "label": "Listen",
+      "url": "music.html"
+    },
+    {
+      "label": "View Art",
+      "url": "art.html"
+    },
+    {
+      "label": "Watch",
+      "url": "videos.html"
+    }
+  ],
+  "videos": [
+    {
+      "src": "assets/videos/Pyramid-Core Compressed.mp4"
+    },
+    {
+      "src": "assets/videos/Mind Paperweights Compressed.mp4"
+    },
+    {
+      "src": "assets/videos/Emotional Capillarity Short Compressed.mp4"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Who am I?",
+      "text": "Hello!! I go by slickestfox on all platforms, I study mechanical engineering and make silly drawings and music on my free time! My dream is to be a music producer and musician. Id really love to compose soundtracks for videogames eventually and my own songs for people to listen to and enjoy! :3"
+    },
+    {
+      "heading": "What I do",
+      "text": "I publish my artworks mainly on my [twitter](https://x.com/slickestfox) (I refuse to call it X). If you would like artwork of your character, I accept [Commissions](commissions.html) most of the time! I also make music on FL Studio from time to time, I enjoy making most type of genres, Electronic, Orchestral, Indie, Rock! You can preview them on the [Music tab](music.html) or listen to them in most streaming platforms! I also dable in 3D Printing from time to time and was really into game development, recently have been getting into animation! I really love doing all sorts of things so I don’t think ill ever run out of stuff to do! X3"
+    },
+    {
+      "heading": "Contact Me",
+      "text": "You can contact me through [twitter](https://x.com/slickestfox) DM’s or discord through @slickestfox! For professional matters I also have [slickestfoxcontact@gmail.com](mailto:slickestfoxcontact@gmail.com), though I dont check it very often lol"
+    }
+  ]
+}

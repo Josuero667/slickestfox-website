@@ -93,11 +93,69 @@ def https_url(url, label):
     return html_lib.escape(url, quote=True)
 
 
+def page_link(url, label='Link'):
+    """Allow https://, mailto: and links to pages on this site; return escaped href and attributes."""
+    url = (url or '').strip()
+    if url.startswith('mailto:') and re.fullmatch(r'mailto:[^\s<>"\\]+', url):
+        return html_lib.escape(url, quote=True), ''
+    if url.startswith('https://'):
+        return https_url(url, label), ' target="_blank" rel="noopener noreferrer"'
+    if re.fullmatch(r'[A-Za-z0-9_./#-]+', url) and not url.startswith('//'):
+        return html_lib.escape(url, quote=True), ''
+    raise ValueError(f'{label} must be https://, mailto: or a page such as art.html')
+
+
 def rich_text(text):
-    """Escape editor text, then allow **bold** and line breaks."""
-    text = html_lib.escape(text or '')
+    """Escape editor text, then allow **bold**, [text](link) and line breaks."""
+    text = html_lib.escape(text or '', quote=False)
     text = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', text)
+
+    def link(match):
+        href, extra = page_link(html_lib.unescape(match[2]), 'Text link')
+        return f'<a href="{href}"{extra}>{match[1]}</a>'
+    text = re.sub(r'\[([^\]\n]+)\]\(([^)\s]+)\)', link, text)
     return text.replace('\n', '<br>')
+
+
+def fill_slots(html, prefix, values):
+    for field, value in values.items():
+        pattern = rf'(<!-- cms:{prefix}:{field} -->).*?(<!-- /cms:{prefix}:{field} -->)'
+        html, count = re.subn(pattern, lambda m: m[1] + value + m[2], html, flags=re.S)
+        if count != 1:
+            raise ValueError(f'Missing {prefix} page template slot: {field}')
+    return html
+
+
+HOME = 'assets/data/home.json'
+
+
+def render_home(root, output):
+    """Fill the home page banner, buttons, videos and text from editor data."""
+    root, output = root.resolve(), output.resolve()
+    if not (root / HOME).exists():
+        return
+    data = read_json(root, HOME)
+    esc = lambda value: html_lib.escape(str(value or ''), quote=True)
+    src = lambda value: esc(local_asset(root, value).relative_to(root).as_posix())
+    buttons = []
+    for item in data.get('buttons', []):
+        href, extra = page_link(item.get('url'), 'Button link')
+        buttons.append(f'\t\t\t\t<a class="btn btn-ghost" href="{href}"{extra}>{esc(item.get("label"))}</a>')
+    videos = [f'\t\t\t<div class="cell"><video src="{src(item["src"])}" autoplay loop muted playsinline preload="auto"></video></div>'
+              for item in data.get('videos', []) if item.get('src')]
+    sections = []
+    for item in data.get('sections', []):
+        paragraphs = [p.strip() for p in re.split(r'\n\s*\n', item.get('text', '')) if p.strip()]
+        sections.append('\n'.join([f'\t\t\t<h3>{esc(item.get("heading"))}</h3>'] +
+                                   [f'\t\t\t<p>{rich_text(p)}</p>' for p in paragraphs]))
+    values = {
+        'banner': f'<img class="hero-img" src="{src(data["banner"])}" alt="{esc(data.get("banner_alt") or "Banner artwork")}">',
+        'title': esc(data.get('title')), 'tagline': esc(data.get('tagline')),
+        'buttons': '\n'.join(buttons) + '\n', 'videos': '\n'.join(videos) + '\n',
+        'sections': '\n\n'.join(sections) + '\n',
+    }
+    page = output / 'index.html'
+    page.write_text(fill_slots(page.read_text(encoding='utf-8-sig'), 'home', values), encoding='utf-8')
 
 
 def render_sylvium(root, output):
@@ -153,13 +211,7 @@ def render_sylvium(root, output):
         'products': '\n'.join(products), 'video': video, 'photos': '\n'.join(photos),
     }
     page = output / 'sylviumlighting.html'
-    html = page.read_text(encoding='utf-8-sig')
-    for field in SYLVIUM_FIELDS:
-        pattern = rf'(<!-- cms:sylvium:{field} -->).*?(<!-- /cms:sylvium:{field} -->)'
-        html, count = re.subn(pattern, lambda m: m[1] + values[field] + m[2], html, flags=re.S)
-        if count != 1:
-            raise ValueError(f'Missing Sylvium Lighting template slot: {field}')
-    page.write_text(html, encoding='utf-8')
+    page.write_text(fill_slots(page.read_text(encoding='utf-8-sig'), 'sylvium', values), encoding='utf-8')
 
 
 def render_commission_redirect(output, settings):
@@ -272,6 +324,7 @@ def build(root=ROOT, output=None):
     shutil.copytree(root / 'assets', output / 'assets', ignore=ignore_assets)
     render_commissions(root, output)
     render_sylvium(root, output)
+    render_home(root, output)
     # Commission examples are referenced directly, outside the gallery manifest.
     for page in output.glob('*.html'):
         for source in re.findall(r'''(?:src|href)=["'](/?assets/art/(?:main|additional|uploads)/[^"']+)["']''', page.read_text(encoding='utf-8-sig')):

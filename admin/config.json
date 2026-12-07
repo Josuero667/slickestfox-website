@@ -389,6 +389,104 @@
       ]
     },
     {
+      "name": "home",
+      "label": "Home page",
+      "files": [
+        {
+          "name": "home",
+          "label": "Home page",
+          "file": "assets/data/home.json",
+          "fields": [
+            {
+              "name": "title",
+              "label": "Banner title",
+              "widget": "string"
+            },
+            {
+              "name": "tagline",
+              "label": "Banner tagline",
+              "widget": "string",
+              "required": false
+            },
+            {
+              "name": "banner",
+              "label": "Banner image",
+              "widget": "image",
+              "media_folder": "/assets/home/uploads",
+              "public_folder": "assets/home/uploads"
+            },
+            {
+              "name": "banner_alt",
+              "label": "Banner image description",
+              "widget": "string",
+              "required": false
+            },
+            {
+              "name": "buttons",
+              "label": "Banner buttons",
+              "widget": "list",
+              "collapsed": true,
+              "summary": "{{fields.label}} → {{fields.url}}",
+              "fields": [
+                {
+                  "name": "label",
+                  "label": "Button text",
+                  "widget": "string"
+                },
+                {
+                  "name": "url",
+                  "label": "Link",
+                  "widget": "string",
+                  "pattern": [
+                    "^(https://[^\\s]+|mailto:[^\\s]+|[A-Za-z0-9_./#-]+)$",
+                    "Use https://…, mailto:… or a page such as art.html"
+                  ],
+                  "hint": "A page on this site such as art.html, or a full https:// link."
+                }
+              ]
+            },
+            {
+              "name": "videos",
+              "label": "Video strip under the banner",
+              "widget": "list",
+              "collapsed": true,
+              "summary": "{{fields.src}}",
+              "hint": "Short, compressed MP4s look best. Three fill the strip.",
+              "fields": [
+                {
+                  "name": "src",
+                  "label": "Video",
+                  "widget": "file",
+                  "media_folder": "/assets/videos",
+                  "public_folder": "assets/videos"
+                }
+              ]
+            },
+            {
+              "name": "sections",
+              "label": "Text sections",
+              "widget": "list",
+              "collapsed": true,
+              "summary": "{{fields.heading}}",
+              "fields": [
+                {
+                  "name": "heading",
+                  "label": "Heading",
+                  "widget": "string"
+                },
+                {
+                  "name": "text",
+                  "label": "Text",
+                  "widget": "text",
+                  "hint": "Leave a blank line between paragraphs. **text** makes bold, [text](music.html) or [text](https://…) makes a link."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "sylvium",
       "label": "Sylvium Lighting page",
       "files": [
@@ -432,7 +530,7 @@
               "name": "intro",
               "label": "Intro text",
               "widget": "text",
-              "hint": "Leave a blank line between paragraphs. Use **text** for bold."
+              "hint": "Leave a blank line between paragraphs. **text** makes bold, [text](https://…) makes a link."
             },
             {
               "name": "shop_heading",

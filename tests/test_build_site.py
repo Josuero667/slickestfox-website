@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 from PIL import Image
-from scripts.build_site import prepare_art, local_asset, build, render_commissions, render_commission_redirect, render_sylvium, SYLVIUM_FIELDS
+from scripts.build_site import prepare_art, local_asset, build, render_commissions, render_commission_redirect, render_sylvium, SYLVIUM_FIELDS, render_home
 
 
 class ArtworkBuildTests(unittest.TestCase):
@@ -168,6 +168,39 @@ class ArtworkBuildTests(unittest.TestCase):
             self.sylvium(products=[{'name': 'x', 'price': '1', 'url': 'javascript:alert(1)'}])
         with self.assertRaisesRegex(ValueError, 'missing'):
             self.sylvium(photos=[{'src': 'assets/nope.png'}])
+
+    def home(self, **changes):
+        banner = self.picture('uploads/banner.png', 'red')
+        (self.root / 'assets/data').mkdir(exist_ok=True)
+        data = {'title': 'Hi <there>', 'tagline': 'Tag', 'banner': banner['src'],
+                'buttons': [{'label': 'Art', 'url': 'art.html'}, {'label': 'Shop', 'url': 'https://etsy.com'}],
+                'videos': [{'src': banner['src']}],
+                'sections': [{'heading': 'Contact', 'text': 'Mail [me](mailto:a@b.c) or see [art](art.html)\n\n**Bye**'}]}
+        data.update(changes)
+        (self.root / 'assets/data/home.json').write_text(json.dumps(data))
+        page = self.out / 'index.html'
+        page.write_text(''.join(f'<!-- cms:home:{f} -->old<!-- /cms:home:{f} -->'
+                                for f in ('banner', 'title', 'tagline', 'buttons', 'videos', 'sections')))
+        render_home(self.root, self.out)
+        return page.read_text()
+
+    def test_home_page_renders_banner_buttons_and_linked_text(self):
+        result = self.home()
+        self.assertNotIn('>old<', result)
+        self.assertIn('Hi &lt;there&gt;', result)
+        self.assertIn('<a class="btn btn-ghost" href="art.html">Art</a>', result)
+        self.assertIn('href="https://etsy.com" target="_blank" rel="noopener noreferrer">Shop', result)
+        self.assertIn('<a href="mailto:a@b.c">me</a>', result)
+        self.assertIn('<a href="art.html">art</a>', result)
+        self.assertIn('<p><strong>Bye</strong></p>', result)
+        self.assertEqual(result.count('<video'), 1)
+
+    def test_home_page_rejects_script_links(self):
+        for url in ('javascript:alert(1)', '//evil.com', 'http://plain.com'):
+            with self.subTest(url=url), self.assertRaises(ValueError):
+                self.home(buttons=[{'label': 'x', 'url': url}])
+        with self.assertRaises(ValueError):
+            self.home(sections=[{'heading': 'x', 'text': '[x](javascript:alert(1))'}])
 
 
 if __name__ == '__main__':
