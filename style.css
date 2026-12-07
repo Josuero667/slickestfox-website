@@ -2296,3 +2296,8 @@ body.images-loaded .gallery-track-square {
     width: max-content; /* Keeps the internal pixel art rigid */
   }
 }
+/* Keep the backgrounds description inside its window (width: 100% + padding + margin overflowed) */
+.tier-content-price-square ul {
+  box-sizing: border-box;
+  margin-right: 0 !important;
+}
