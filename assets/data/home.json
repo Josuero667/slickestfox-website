@@ -5,15 +5,15 @@
   "banner_alt": "Banner artwork",
   "buttons": [
     {
-      "label": "Listen",
-      "url": "music.html"
-    },
-    {
-      "label": "View Art",
+      "label": "Art",
       "url": "art.html"
     },
     {
-      "label": "Watch",
+      "label": "Music",
+      "url": "music.html"
+    },
+    {
+      "label": "Videos",
       "url": "videos.html"
     }
   ],
@@ -31,11 +31,11 @@
   "sections": [
     {
       "heading": "Who am I?",
-      "text": "Hello!! I go by slickestfox on all platforms, I study mechanical engineering and make silly drawings and music on my free time! My dream is to be a music producer and musician. Id really love to compose soundtracks for videogames eventually and my own songs for people to listen to and enjoy! :3"
+      "text": "Hello!! I go by slickestfox on all platforms, I study mechanical engineering and make silly drawings and music on my free time! Honestly I'd like to do a lot of things! I love creating wether it's Art, Music, Games, or Mechanincal creations! Id really love to compose soundtracks for videogames eventually and my own songs for people to listen to and enjoy! :3\nI hope my silly art inspires you, the same people inspire me!"
     },
     {
       "heading": "What I do",
-      "text": "I publish my artworks mainly on my [twitter](https://x.com/slickestfox) (I refuse to call it X). If you would like artwork of your character, I accept [Commissions](commissions.html) most of the time! I also make music on FL Studio from time to time, I enjoy making most type of genres, Electronic, Orchestral, Indie, Rock! You can preview them on the [Music tab](music.html) or listen to them in most streaming platforms! I also dable in 3D Printing from time to time and was really into game development, recently have been getting into animation! I really love doing all sorts of things so I don’t think ill ever run out of stuff to do! X3"
+      "text": "I publish my artworks mainly on my [twitter](https://x.com/slickestfox). If you would like artwork of your character, I accept [Commissions](commissions.html) most of the time! I also make music on FL Studio from time to time, I enjoy making most type of genres, Electronic, Orchestral, Indie, Rock! You can preview them on the [Music tab](music.html) or listen to them in most streaming platforms! I also dable in 3D Printing from time to time and want to make a game eventually, recently have been getting into animation! I really love doing all sorts of things so I don’t think ill ever run out of stuff to do! :3"
     },
     {
       "heading": "Contact Me",
