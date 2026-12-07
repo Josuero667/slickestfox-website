@@ -1,0 +1,116 @@
+{
+  "title": "SylviumLighting",
+  "tagline": "Custom RGB Lighting",
+  "banner": "assets/sylviumlighting banner.jpg",
+  "logo": "assets/sylvium-lighting/Logo.png",
+  "intro_heading": "What is SylviumLighting?",
+  "intro": "Hello!! SylviumLighting is my personal Etsy store where I handcraft and sell custom ARGB LED Infinity Pucks! These pucks are designed to give your room, PC case, or display shelves a vibrant, mesmerizing infinity-mirror glow.\n\nThe **Single Pucks** use standard WS2812B data protocols, meaning you will need a separate microcontroller (like an Arduino or ESP32) or a compatible 5V ARGB motherboard header to control them. However, if you are looking for a complete, hassle-free setup, the **3-Pack Bundle** comes with a dedicated controller, a power supply, and everything you need for a plug-and-play experience right out of the box!\n\nIf you love customizing your own RGB lighting setups and DIY electronics, I highly encourage you to check them out. Every purchase directly supports my art, music, and engineering projects. Thank you so much! X3",
+  "shop_heading": "Available on Etsy",
+  "products": [
+    {
+      "name": "3-pack bundle",
+      "note": "",
+      "price": "$120.00",
+      "url": "https://www.etsy.com/listing/4514430886/",
+      "highlight": true
+    },
+    {
+      "name": "single puck",
+      "note": "(no controller)",
+      "price": "$27.99",
+      "url": "https://www.etsy.com/listing/4337372820/",
+      "highlight": false
+    }
+  ],
+  "video": "assets/sylvium-lighting/rgb puck.mp4",
+  "photos": [
+    {
+      "src": "assets/sylvium-lighting/3 clorophyte.png",
+      "alt": "Product photo 1"
+    },
+    {
+      "src": "assets/sylvium-lighting/3 green.png",
+      "alt": "Product photo 2"
+    },
+    {
+      "src": "assets/sylvium-lighting/3 war white.png",
+      "alt": "Product photo 3"
+    },
+    {
+      "src": "assets/sylvium-lighting/3 wide under.png",
+      "alt": "Product photo 4"
+    },
+    {
+      "src": "assets/sylvium-lighting/black 10.png",
+      "alt": "Product photo 5"
+    },
+    {
+      "src": "assets/sylvium-lighting/fire.png",
+      "alt": "Product photo 6"
+    },
+    {
+      "src": "assets/sylvium-lighting/Front view.png",
+      "alt": "Product photo 7"
+    },
+    {
+      "src": "assets/sylvium-lighting/IMG_0050.jpg",
+      "alt": "Product photo 8"
+    },
+    {
+      "src": "assets/sylvium-lighting/IMG_0060.jpg",
+      "alt": "Product photo 9"
+    },
+    {
+      "src": "assets/sylvium-lighting/IMG_0064.jpg",
+      "alt": "Product photo 10"
+    },
+    {
+      "src": "assets/sylvium-lighting/IMG_0070.jpg",
+      "alt": "Product photo 11"
+    },
+    {
+      "src": "assets/sylvium-lighting/IMG_0075.jpg",
+      "alt": "Product photo 12"
+    },
+    {
+      "src": "assets/sylvium-lighting/IMG_6539.jpeg",
+      "alt": "Product photo 13"
+    },
+    {
+      "src": "assets/sylvium-lighting/IMG_6540.jpeg",
+      "alt": "Product photo 14"
+    },
+    {
+      "src": "assets/sylvium-lighting/IMG_6543.jpeg",
+      "alt": "Product photo 15"
+    },
+    {
+      "src": "assets/sylvium-lighting/IMG_6545.jpeg",
+      "alt": "Product photo 16"
+    },
+    {
+      "src": "assets/sylvium-lighting/IMG_6551.jpeg",
+      "alt": "Product photo 17"
+    },
+    {
+      "src": "assets/sylvium-lighting/main.png",
+      "alt": "Product photo 18"
+    },
+    {
+      "src": "assets/sylvium-lighting/over 200 colors.png",
+      "alt": "Product photo 19"
+    },
+    {
+      "src": "assets/sylvium-lighting/Package final.png",
+      "alt": "Product photo 20"
+    },
+    {
+      "src": "assets/sylvium-lighting/pink portrait.png",
+      "alt": "Product photo 21"
+    },
+    {
+      "src": "assets/sylvium-lighting/white 8.png",
+      "alt": "Product photo 22"
+    }
+  ]
+}

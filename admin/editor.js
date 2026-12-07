@@ -208,6 +208,27 @@
         release.cover ? h('img', { src: previewURL(release.cover), style: { width: 160, height: 160, objectFit: 'contain' } }) : null,
         ...(release.tracks || []).map((track, i) => h('div', { key: i }, h('p', {}, track.title),
           track.preview_url ? h('audio', { controls: true, preload: 'none', src: previewURL(track.preview_url) }) : null))))));
+    CMS.registerPreviewTemplate('home', ({ entry }) => {
+      const page = entry.get('data').toJS();
+      return h('main', { style: { padding: 24, fontFamily: 'system-ui' } },
+        page.banner ? h('img', { src: previewURL(page.banner), alt: page.banner_alt || '', style: { width: '100%', maxHeight: 260, objectFit: 'cover', borderRadius: 8 } }) : null,
+        h('h1', {}, page.title || ''), h('p', {}, page.tagline || ''),
+        h('p', {}, ...(page.buttons || []).map((item, index) => h('span', { key: index, style: { border: '1px solid #ccc', borderRadius: 6, padding: '4px 10px', marginRight: 8 } }, item.label || 'Button'))),
+        ...(page.sections || []).map((item, index) => h('section', { key: index },
+          h('h3', {}, item.heading || ''), h('p', { style: { whiteSpace: 'pre-wrap' } }, item.text || ''))));
+    });
+    CMS.registerPreviewTemplate('sylvium', ({ entry }) => {
+      const page = entry.get('data').toJS();
+      return h('main', { style: { padding: 24, fontFamily: 'system-ui' } },
+        h('h1', {}, page.title || 'SylviumLighting'), h('p', {}, page.tagline || ''),
+        h('h2', {}, page.intro_heading || ''), h('p', { style: { whiteSpace: 'pre-wrap' } }, page.intro || ''),
+        h('h2', {}, page.shop_heading || ''),
+        ...(page.products || []).map((item, index) => h('p', { key: index, style: { fontWeight: item.highlight ? 'bold' : 'normal' } },
+          `${item.name || 'Product'}${item.note ? ` ${item.note}` : ''} · ${item.price || ''}`)),
+        h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(140px,1fr))', gap: 12 } },
+          ...(page.photos || []).map((item, index) => item.src ? h('img', { key: index, src: previewURL(item.src), alt: item.alt || '', loading: 'lazy',
+            style: { width: '100%', height: 140, objectFit: 'cover', borderRadius: 8 } }) : null)));
+    });
     CMS.init({ config: { ...config, load_config_file: false } });
     startup.remove();
   } catch (error) {
