@@ -7,6 +7,9 @@
       "description": "A portrait/icon focused on your character’s face, perfect for a profile picture!",
       "images": [
         {
+          "src": "assets/commissions/uploads/dmangamer.png"
+        },
+        {
           "src": "assets/art/previews/clay icon.webp",
           "alt": "icons example"
         },
@@ -25,21 +28,21 @@
         {
           "src": "assets/commissions/uploads/mslw-christmas.png",
           "alt": "icons example"
-        },
-        {
-          "src": "assets/art/previews/sequoia commission.webp",
-          "alt": "icons example"
         }
       ]
     },
     {
       "id": "halfbodies",
       "title": "half body",
-      "price": "$60 USD",
+      "price": "$55 USD",
       "description": "An artwork of your character from the hips up, or any other close-up you'd like!",
       "images": [
         {
           "src": "assets/art/previews/Alpina.webp",
+          "alt": "half body example"
+        },
+        {
+          "src": "assets/commissions/uploads/nervouscultist-halfbody.png",
           "alt": "half body example"
         },
         {
@@ -56,28 +59,17 @@
         {
           "src": "assets/art/previews/Vincent Commission.webp",
           "alt": "half body example"
-        },
-        {
-          "src": "assets/art/previews/Cayl Commission.webp",
-          "alt": "half body example"
-        },
-        {
-          "src": "assets/art/previews/gab Commission Final.webp",
-          "alt": "half body example"
         }
       ]
     },
     {
       "id": "fullbodies",
       "title": "full body",
-      "price": "$75 USD",
+      "price": "$70 USD",
       "description": "A full-body artwork of your character where the entire figure is visible. This allows me to capture dynamic\nposes and showcase your character to its full extent!",
       "images": [
         {
-          "src": "assets/commissions/uploads/momo-commission.png"
-        },
-        {
-          "src": "assets/art/previews/roon commission.webp",
+          "src": "assets/commissions/uploads/minoru.png",
           "alt": "full body example"
         },
         {
@@ -87,6 +79,13 @@
         {
           "src": "assets/art/previews/macchi underwater.webp",
           "alt": "full body example"
+        },
+        {
+          "src": "assets/commissions/uploads/delta-commission.png",
+          "alt": "full body example"
+        },
+        {
+          "src": "assets/commissions/uploads/momo-commission.png"
         },
         {
           "src": "assets/art/previews/Celerity Commission [Watermark].webp",
@@ -99,10 +98,6 @@
         {
           "src": "assets/art/previews/AshleyHaruki Commission.webp",
           "alt": "full body example"
-        },
-        {
-          "src": "assets/commissions/uploads/ashley-commission.png",
-          "alt": "full body example"
         }
       ]
     },
@@ -110,11 +105,14 @@
       "id": "magazines",
       "title": "magazines",
       "price": "$100 USD",
-      "description": "A stylish magazine cover featuring your character, complete with custom text, headlines, and graphic design\nelements.",
+      "description": "A stylish magazine cover featuring your character, complete with custom text, headlines, and graphic design elements. (Detailed or complex backgrounds are not included in base price)",
       "images": [
         {
           "src": "assets/commissions/uploads/ace-commission.png",
           "alt": "magazines example"
+        },
+        {
+          "src": "assets/commissions/uploads/pemmfub.png"
         },
         {
           "src": "assets/art/previews/buffie Commission.webp",
@@ -142,9 +140,6 @@
         {
           "src": "assets/art/previews/rain commission.webp",
           "alt": "magazines example"
-        },
-        {
-          "src": "assets/commissions/uploads/rooni-shibari.png"
         },
         {
           "src": "assets/commissions/uploads/kebab-magazine.png"
@@ -202,15 +197,23 @@
     {
       "id": "backgrounds",
       "title": "backgrounds",
-      "price": "$40-90+ USD+",
-      "description": "A fully rendered background or scene for your artwork! This is an **additional cost** on top of\nthe **base price** (Price depends on complexity).",
+      "price": "$60-100+ USD+",
+      "description": "A fully rendered background or scene for your artwork! This is an **additional cost** on top of\nthe **base price** (Price depends on complexity).\nIf its a simple background e.g the character on top of a bed or similar then a lesser charge about ~($5 - 20+) depending on complexity",
       "images": [
+        {
+          "src": "assets/commissions/uploads/syflu-commission.png",
+          "alt": "backgrounds example"
+        },
+        {
+          "src": "assets/commissions/uploads/duri-nullscape.png",
+          "alt": "backgrounds example"
+        },
         {
           "src": "assets/commissions/uploads/saigonoziro-commission.png",
           "alt": "backgrounds example"
         },
         {
-          "src": "assets/commissions/uploads/belphassax-fullbody.png"
+          "src": "assets/commissions/uploads/oculus.png"
         },
         {
           "src": "assets/art/previews/Dani Commission.webp",
@@ -221,15 +224,7 @@
           "alt": "backgrounds example"
         },
         {
-          "src": "assets/art/previews/Nican Commission.webp",
-          "alt": "backgrounds example"
-        },
-        {
-          "src": "assets/commissions/uploads/duri-nullscape.png",
-          "alt": "backgrounds example"
-        },
-        {
-          "src": "assets/art/previews/AshleyHaruki Commission.webp",
+          "src": "assets/commissions/uploads/thetafox.png",
           "alt": "backgrounds example"
         }
       ]
