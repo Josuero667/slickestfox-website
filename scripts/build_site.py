@@ -80,6 +80,88 @@ def render_commissions(root, output):
     page.write_text(html, encoding='utf-8')
 
 
+SYLVIUM = 'assets/data/sylvium.json'
+SYLVIUM_FIELDS = ('banner', 'title', 'tagline', 'logo', 'intro_heading', 'intro',
+                  'shop_heading', 'products', 'video', 'photos')
+
+
+def https_url(url, label):
+    parsed = urlsplit(url if isinstance(url, str) else '')
+    if (parsed.scheme != 'https' or not parsed.hostname or parsed.username or parsed.password
+            or re.search(r'[\s<>"\\]', url)):
+        raise ValueError(f'{label} must be a full https:// link')
+    return html_lib.escape(url, quote=True)
+
+
+def rich_text(text):
+    """Escape editor text, then allow **bold** and line breaks."""
+    text = html_lib.escape(text or '')
+    text = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', text)
+    return text.replace('\n', '<br>')
+
+
+def render_sylvium(root, output):
+    """Fill the Sylvium Lighting page from the data the editor saves."""
+    root, output = root.resolve(), output.resolve()
+    if not (root / SYLVIUM).exists():
+        return
+    data = read_json(root, SYLVIUM)
+    esc = lambda value: html_lib.escape(str(value or ''), quote=True)
+    src = lambda value: esc(local_asset(root, value).relative_to(root).as_posix())
+    paragraphs = [p.strip() for p in re.split(r'\n\s*\n', data.get('intro', '')) if p.strip()]
+    products = []
+    for item in data.get('products', []):
+        if item.get('highlight'):
+            box = ('background: rgba(255,209,102,0.05); padding: 20px 30px; border-radius: 16px; border: 2px solid #ffd166; '
+                   'flex: 1 1 0; min-width: 200px; max-width: 300px; box-shadow: 0 4px 20px rgba(255,209,102,0.15);')
+            size = '1.4rem'
+        else:
+            box = ('background: rgba(255,255,255,0.05); padding: 20px 30px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1); '
+                   'flex: 1 1 0; min-width: 200px; max-width: 300px;')
+            size = '1.2rem'
+        note = (f' <br><span style="font-size: 0.8rem; font-weight: normal; opacity: 0.7;">{esc(item["note"])}</span>'
+                if item.get('note') else '')
+        products.append(f'''                    <div style="text-align: center; {box}">
+                        <h4 class="mario-font" style="margin: 0 0 5px 0; font-size: {size};">{esc(item.get("name"))}{note}</h4>
+                        <span class="product-price mario-font" style="display: block; margin-bottom: 15px; font-size: 1.3rem;">{esc(item.get("price"))}</span>
+                        <a class="btn" href="{https_url(item.get("url"), "Product link")}" target="_blank" rel="noopener noreferrer" style="width: 100%; display: block; box-sizing: border-box;">View on Etsy</a>
+                    </div>''')
+    photos = []
+    for item in data.get('photos', []):
+        path = local_asset(root, item['src'])
+        # Originals are up to 15 MB each; the grid only needs a small copy.
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()[:20]
+        name = f'assets/sylvium-lighting/generated/{digest}.webp'
+        target = output / name
+        if not target.exists():
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with Image.open(path) as source:
+                image = ImageOps.exif_transpose(source).convert('RGBA')
+                image.thumbnail((900, 900), Image.Resampling.LANCZOS)
+                image.save(target, 'WEBP', quality=85)
+        photos.append(f'                    <img src="{name}" alt="{esc(item.get("alt") or data.get("title"))}" loading="lazy">')
+    title = esc(data.get('title'))
+    video = (f'<video class="product-video" src="{src(data["video"])}" autoplay loop muted playsinline preload="metadata"></video>'
+             if data.get('video') else '')
+    values = {
+        'banner': f'<img class="hero-img" src="{src(data["banner"])}" alt="{title} banner">',
+        'title': title, 'tagline': esc(data.get('tagline')),
+        'logo': f'<img src="{src(data["logo"])}" alt="Logo" class="white-logo">' if data.get('logo') else '',
+        'intro_heading': esc(data.get('intro_heading')),
+        'intro': '\n'.join(f'            <p>{rich_text(p)}</p>' for p in paragraphs),
+        'shop_heading': esc(data.get('shop_heading')),
+        'products': '\n'.join(products), 'video': video, 'photos': '\n'.join(photos),
+    }
+    page = output / 'sylviumlighting.html'
+    html = page.read_text(encoding='utf-8-sig')
+    for field in SYLVIUM_FIELDS:
+        pattern = rf'(<!-- cms:sylvium:{field} -->).*?(<!-- /cms:sylvium:{field} -->)'
+        html, count = re.subn(pattern, lambda m: m[1] + values[field] + m[2], html, flags=re.S)
+        if count != 1:
+            raise ValueError(f'Missing Sylvium Lighting template slot: {field}')
+    page.write_text(html, encoding='utf-8')
+
+
 def render_commission_redirect(output, settings):
     url = settings.get('commission_status_url', '')
     if not isinstance(url, str):
@@ -189,6 +271,7 @@ def build(root=ROOT, output=None):
         return [n for n in names if n.endswith('.aseprite')]
     shutil.copytree(root / 'assets', output / 'assets', ignore=ignore_assets)
     render_commissions(root, output)
+    render_sylvium(root, output)
     # Commission examples are referenced directly, outside the gallery manifest.
     for page in output.glob('*.html'):
         for source in re.findall(r'''(?:src|href)=["'](/?assets/art/(?:main|additional|uploads)/[^"']+)["']''', page.read_text(encoding='utf-8-sig')):

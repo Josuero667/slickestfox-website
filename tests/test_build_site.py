@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 from PIL import Image
-from scripts.build_site import prepare_art, local_asset, build, render_commissions, render_commission_redirect
+from scripts.build_site import prepare_art, local_asset, build, render_commissions, render_commission_redirect, render_sylvium, SYLVIUM_FIELDS
 
 
 class ArtworkBuildTests(unittest.TestCase):
@@ -133,6 +133,41 @@ class ArtworkBuildTests(unittest.TestCase):
         (self.root / 'assets/data/commissions.json').write_text(json.dumps({'tiers': [tier]}))
         with self.assertRaisesRegex(ValueError, 'missing'):
             render_commissions(self.root, self.out)
+
+
+    def sylvium(self, **changes):
+        photo = self.picture('uploads/big.png', 'green')
+        (self.root / 'assets/data').mkdir(exist_ok=True)
+        data = {'title': 'Sylvium', 'tagline': 'RGB', 'banner': photo['src'], 'logo': '', 'intro_heading': 'What?',
+                'intro': 'First **bold** <b>\n\nSecond', 'shop_heading': 'Shop', 'video': '',
+                'products': [{'name': 'Bundle', 'note': '(no controller)', 'price': '$1', 'url': 'https://etsy.com/x?a=1&b=2', 'highlight': True}],
+                'photos': [{'src': photo['src'], 'alt': 'A "photo"'}]}
+        data.update(changes)
+        (self.root / 'assets/data/sylvium.json').write_text(json.dumps(data))
+        page = self.out / 'sylviumlighting.html'
+        page.write_text(''.join(f'<!-- cms:sylvium:{f} -->old<!-- /cms:sylvium:{f} -->' for f in SYLVIUM_FIELDS))
+        render_sylvium(self.root, self.out)
+        return page.read_text()
+
+    def test_sylvium_page_renders_editor_data_with_small_photos(self):
+        result = self.sylvium()
+        self.assertNotIn('>old<', result)
+        self.assertIn('<p>First <strong>bold</strong> &lt;b&gt;</p>', result)
+        self.assertIn('<p>Second</p>', result)
+        self.assertIn('(no controller)', result)
+        self.assertIn('border: 2px solid #ffd166', result)
+        self.assertIn('href="https://etsy.com/x?a=1&amp;b=2"', result)
+        self.assertIn('A &quot;photo&quot;', result)
+        self.assertNotIn('<video', result)
+        webp = __import__('re').search(r'src="(assets/sylvium-lighting/generated/[^"]+\.webp)"', result)[1]
+        with Image.open(self.out / webp) as image:
+            self.assertLessEqual(max(image.size), 900)
+
+    def test_sylvium_rejects_bad_links_and_missing_photos(self):
+        with self.assertRaisesRegex(ValueError, 'https'):
+            self.sylvium(products=[{'name': 'x', 'price': '1', 'url': 'javascript:alert(1)'}])
+        with self.assertRaisesRegex(ValueError, 'missing'):
+            self.sylvium(photos=[{'src': 'assets/nope.png'}])
 
 
 if __name__ == '__main__':

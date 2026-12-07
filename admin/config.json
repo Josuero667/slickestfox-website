@@ -389,6 +389,135 @@
       ]
     },
     {
+      "name": "sylvium",
+      "label": "Sylvium Lighting page",
+      "files": [
+        {
+          "name": "sylvium",
+          "label": "Sylvium Lighting page",
+          "file": "assets/data/sylvium.json",
+          "fields": [
+            {
+              "name": "title",
+              "label": "Banner title",
+              "widget": "string"
+            },
+            {
+              "name": "tagline",
+              "label": "Banner tagline",
+              "widget": "string",
+              "required": false
+            },
+            {
+              "name": "banner",
+              "label": "Banner image",
+              "widget": "image",
+              "media_folder": "/assets/sylvium-lighting/uploads",
+              "public_folder": "assets/sylvium-lighting/uploads"
+            },
+            {
+              "name": "logo",
+              "label": "Logo (shown in white)",
+              "widget": "image",
+              "media_folder": "/assets/sylvium-lighting/uploads",
+              "public_folder": "assets/sylvium-lighting/uploads",
+              "required": false
+            },
+            {
+              "name": "intro_heading",
+              "label": "Intro heading",
+              "widget": "string"
+            },
+            {
+              "name": "intro",
+              "label": "Intro text",
+              "widget": "text",
+              "hint": "Leave a blank line between paragraphs. Use **text** for bold."
+            },
+            {
+              "name": "shop_heading",
+              "label": "Shop heading",
+              "widget": "string"
+            },
+            {
+              "name": "products",
+              "label": "Products",
+              "widget": "list",
+              "collapsed": true,
+              "summary": "{{fields.name}} · {{fields.price}}",
+              "fields": [
+                {
+                  "name": "name",
+                  "label": "Product name",
+                  "widget": "string"
+                },
+                {
+                  "name": "note",
+                  "label": "Small note under the name",
+                  "widget": "string",
+                  "required": false,
+                  "hint": "For example (no controller)."
+                },
+                {
+                  "name": "price",
+                  "label": "Price",
+                  "widget": "string"
+                },
+                {
+                  "name": "url",
+                  "label": "Etsy link",
+                  "widget": "string",
+                  "pattern": [
+                    "^https://[^\\s]+$",
+                    "Use a full https:// link"
+                  ]
+                },
+                {
+                  "name": "highlight",
+                  "label": "Highlight with a gold border",
+                  "widget": "boolean",
+                  "default": false,
+                  "required": false
+                }
+              ]
+            },
+            {
+              "name": "video",
+              "label": "Video",
+              "widget": "file",
+              "required": false,
+              "media_folder": "/assets/sylvium-lighting/uploads",
+              "public_folder": "assets/sylvium-lighting/uploads",
+              "hint": "MP4 works best. Leave empty to hide the video."
+            },
+            {
+              "name": "photos",
+              "label": "Photos",
+              "widget": "list",
+              "collapsed": true,
+              "summary": "{{fields.alt}}",
+              "hint": "Drag to reorder. Smaller copies are made automatically when you publish.",
+              "fields": [
+                {
+                  "name": "src",
+                  "label": "Photo",
+                  "widget": "image",
+                  "media_folder": "/assets/sylvium-lighting/uploads",
+                  "public_folder": "assets/sylvium-lighting/uploads"
+                },
+                {
+                  "name": "alt",
+                  "label": "Photo description",
+                  "widget": "string",
+                  "required": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "settings",
       "label": "Site settings",
       "files": [
@@ -408,7 +537,10 @@
               "label": "Commission progress board link",
               "widget": "string",
               "hint": "Public board opened by /commission-status. Publish changes to update the redirect.",
-              "pattern": ["^https://[^\\s]+$", "Use a full https:// link"]
+              "pattern": [
+                "^https://[^\\s]+$",
+                "Use a full https:// link"
+              ]
             },
             {
               "name": "gallery_sort",
