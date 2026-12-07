@@ -1444,6 +1444,59 @@
       setInterval(spawnParticle, 80);
     });
   </script>
+  <script>
+    // ==========================================
+    // FIT TIER TEXT: shrink text (and the backgrounds sprite) until it fits its window
+    // ==========================================
+    (function () {
+      const boxes = document.querySelectorAll('.tier-content-price, .tier-content-price-halfbody, .tier-content-price-square');
+      const items = [];
+      boxes.forEach(function (box) {
+        const parts = Array.from(box.querySelectorAll('*')).map(function (el) {
+          const cs = getComputedStyle(el);
+          return {
+            el: el,
+            font: parseFloat(cs.fontSize),
+            mt: parseFloat(cs.marginTop), mb: parseFloat(cs.marginBottom),
+            img: el.tagName === 'IMG' ? parseFloat(el.style.height || cs.height) : 0
+          };
+        });
+        items.push({ box: box, parts: parts });
+      });
+
+      function apply(item, scale) {
+        item.parts.forEach(function (p) {
+          p.el.style.fontSize = (p.font * scale) + 'px';
+          p.el.style.marginTop = (p.mt * scale) + 'px';
+          p.el.style.marginBottom = (p.mb * scale) + 'px';
+          if (p.img) p.el.style.height = (p.img * Math.max(scale, 0.5)) + 'px';
+        });
+      }
+
+      function fits(box) {
+        return box.scrollHeight <= box.clientHeight + 1 && box.scrollWidth <= box.clientWidth + 1;
+      }
+
+      function fitAll() {
+        items.forEach(function (item) {
+          apply(item, 1);
+          if (fits(item.box)) return;
+          let lo = 0.3, hi = 1;
+          for (let i = 0; i < 12; i++) {
+            const mid = (lo + hi) / 2;
+            apply(item, mid);
+            if (fits(item.box)) lo = mid; else hi = mid;
+          }
+          apply(item, lo);
+        });
+      }
+
+      fitAll();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+      window.addEventListener('load', fitAll);
+      window.addEventListener('resize', fitAll);
+    })();
+  </script>
 </body>
 
 </html>
